@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"tri1.ud1.tarea107.apartado1","l":"Esclavo"},{"p":"tri1.ud1.tarea107.apartado2","l":"Esclavo"},{"p":"tri1.ud1.tarea107.apartado1","l":"Maestro"},{"p":"tri1.ud1.tarea107.apartado2","l":"Maestro"}];updateSearchResults();
