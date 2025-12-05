@@ -18,8 +18,8 @@ public class CuentaVocalesAPP {
   private static List<Process> procesos;
   
   /**
-   * 
-   * @param args
+   * Clase principal del programa maestro
+   * @param args Parámetros que se le pasan. En este caso el nombre del archivo
    * @throws Exception
    */
   public static void main(String[] args){

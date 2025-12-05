@@ -1,10 +1,17 @@
 package tri1.ud2.tarea109.ej3;
 
 import java.io.*;
-import java.nio.file.*;
-import java.util.ArrayList;
 
+/**
+ * Clase esclava que lee los contenidos de un archivo y suma los numeros contenidos
+ * @author Usuario
+ */
 public class SumadorArchivo {
+	
+	/**
+	 * Main de la aplicacion esclava
+	 * @param args Parámetros
+	 */
     public static void main(String[] args) {
     	// Obtenemos el reader
 	    BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -13,10 +20,8 @@ public class SumadorArchivo {
 	    String linea;
 	    try {
 	      while (!(linea = reader.readLine()).isEmpty()) {
-	    	  numInicio = Integer.parseInt(linea.split(" ")[0]);
-	    	  numFinal = Integer.parseInt(linea.split(" ")[1]);
 	    	  
-	    	  numSalida = sumaAcumulativa(numInicio, numFinal);
+	    	  numSalida = sumaContenidos(linea);
 	      }
 	    } catch (Exception e) {e.printStackTrace();}
 	    
@@ -24,11 +29,15 @@ public class SumadorArchivo {
 	    System.out.println(numSalida);
 	}
 	
+    /**
+     * Método que suma los contenidos leidos de un archivo
+     * @param archivo
+     * @return Suma de los contenidos
+     */
     private static int sumaContenidos(String archivo) {
 		int salida = 0;
 		
 		try (BufferedReader reader = new BufferedReader(new FileReader(archivo))) {
-			reader.readLine(); // lee la primera linea
 			String linea1=null;
 			
 			while ((linea1 = reader.readLine()) != null) { //lee a partir de la segunda linea
@@ -39,7 +48,6 @@ public class SumadorArchivo {
 			reader.close();
 			
 		} catch (Exception e) {e.printStackTrace();};
-		System.out.println("Archivo CSV leido correctamente");
 			
 		return salida;
 	}

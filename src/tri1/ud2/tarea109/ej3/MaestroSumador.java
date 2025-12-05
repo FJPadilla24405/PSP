@@ -3,19 +3,32 @@ package tri1.ud2.tarea109.ej3;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Aplicacion maestra que lanza varios procesos esclavos para leer archivos y sacar las suma de sus contenidos
+ * @author Padilla
+ */
 public class MaestroSumador {
 	private static final String COMANDO = "java -cp ./bin tri1.ud2.tarea109.ej3.SumadorArchivo";
 	
 	private static List<Process> procesos;
 
+	/**
+	 * Main de la aplicacion maestra
+	 * @param args Parámetros opcionales que en este caso son el nombre de los archivos a leer
+	 * @throws Exception
+	 */
     public static void main(String[] args) throws Exception {
         String[] archivos = {
-            "datos/informatica.txt",
-            "datos/gerencia.txt",
-            "datos/contabilidad.txt",
-            "datos/comercio.txt",
-            "datos/rrhh.txt"
+            "informatica.txt",
+            "gerencia.txt",
+            "contabilidad.txt",
+            "comercio.txt",
+            "rrhh.txt",
         };
+        
+        if (args.length != 0) {
+        	archivos = args;
+        }
 
         ejecutarComando(archivos);
         
@@ -33,6 +46,10 @@ public class MaestroSumador {
         System.out.println("Suma total: " + sumaTotal);
     }
     
+    /**
+     * Metodo que lanza varios procesos
+     * @param archivos Array con los archivos que se desean leer
+     */
     private static void ejecutarComando(String[] archivos) {
 		ProcessBuilder builder = new ProcessBuilder(COMANDO.split(" "));
 
@@ -58,6 +75,11 @@ public class MaestroSumador {
 	    }
 	}
 
+    /**
+     * Metodo que lee lo que el proceso esclavo devuelve
+     * @param proceso Proceso esclavo del que queremos obtener la respuesta
+     * @return Contenido del esclavo
+     */
     private static int leerEsclavo(Process proceso) {
 		int resultado = 0;
 		
@@ -72,8 +94,8 @@ public class MaestroSumador {
 	}
     
     /**
-	   * Método que espera a que terminen todos los procesos e indica cuando termina cada uno
-	   */
+     * Método que espera a que terminen todos los procesos e indica cuando termina cada uno
+     */
 	private static void waitForAllProcesses() {
 		for (Process proceso : procesos) {
 			try {

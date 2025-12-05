@@ -7,12 +7,20 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Clase maestra que crea varios procesos esclavos para calcular una suma acumulativa
+ * @author Padilla
+ */
 public class MaestroSumadorApp {
-	 private static final String COMANDO = "java -cp ./bin tri1.ud2.tarea109.ej2.SumadorProcess";
-	 private static final int NUCLEOS = Runtime.getRuntime().availableProcessors();
+	private static final String COMANDO = "java -cp ./bin tri1.ud2.tarea109.ej2.SumadorProcess";
+	private static final int NUCLEOS = Runtime.getRuntime().availableProcessors();
 	 
-	 private static List<Process> procesos;
+	private static List<Process> procesos;
 
+	/**
+	 * Main de la aplicacion maestra
+	 * @param args Parametros que se le pasan. Dos números para formar un rango para la suma acumulativa
+	 */
 	public static void main(String[] args) {
 		int numMayor = 1;
 		int numMenor = 0;
@@ -51,6 +59,12 @@ public class MaestroSumadorApp {
 
 	}
 	
+	/**
+	 * Método que lanza los procesos especificados
+	 * @param numMayor Num del final del rango
+	 * @param numMenor Num del principio del rango
+	 * @param numProcesos Numero de procesos que se desean lanzar
+	 */
 	private static void ejecutarComando(int numMayor, int numMenor, int numProcesos) {
 		ProcessBuilder builder = new ProcessBuilder(COMANDO.split(" "));
 
@@ -89,6 +103,10 @@ public class MaestroSumadorApp {
 	    }
 	}
 	
+	/**
+	 * Metodo que lee los resultados devueltos del proceso esclavo
+	 * @return Suma total de las parciales
+	 */
 	private static int leerEsclavo() {
 		int sumaTotal = 0;
 	    for (int i = 0; i < procesos.size(); i++) {
@@ -105,18 +123,18 @@ public class MaestroSumadorApp {
 	}
 	
 	/**
-	   * Método que espera a que terminen todos los procesos y indica cuando termina cada uno
-	   */
-	  private static void waitForAllProcesses() {
-		  for (Process proceso : procesos) {
-			  try {
-				  int exitCode = proceso.waitFor();
-				  System.out.println("Proceso " + proceso.pid() + " finalizado con codigo " + exitCode);
-			  } catch (Exception e) {
-				  Thread.currentThread().interrupt();
-				  System.err.println("La espera del proceso " + proceso.pid() + " fue interrumpida");
-			  }
-		  }
-	  }
+	* Método que espera a que terminen todos los procesos y indica cuando termina cada uno
+	*/
+	private static void waitForAllProcesses() {
+		for (Process proceso : procesos) {
+			try {
+				int exitCode = proceso.waitFor();
+				System.out.println("Proceso " + proceso.pid() + " finalizado con codigo " + exitCode);
+			} catch (Exception e) {
+				Thread.currentThread().interrupt();
+				System.err.println("La espera del proceso " + proceso.pid() + " fue interrumpida");
+			}
+		}
+	}
 
 }
